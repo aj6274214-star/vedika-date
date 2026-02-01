@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vedika 🕯️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #2c2c54, #0b0b15);
+      overflow: hidden;
+      color: white;
+    }
+
+    /* Fog animation */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: url("https://i.imgur.com/6QJ5F6R.png");
+      opacity: 0.12;
+      animation: fog 60s linear infinite;
+    }
+
+    @keyframes fog {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .card {
+      position: relative;
+      background: rgba(20, 20, 30, 0.85);
+      padding: 35px;
+      border-radius: 22px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 0 40px rgba(255, 64, 129, 0.25);
+      backdrop-filter: blur(10px);
+      animation: float 4s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .emoji {
+      font-size: 60px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 10px crimson);
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.4;
+      margin: 15px 0;
+      color: #ffe6f0;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #ff4081, #ff6ec7);
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 64, 129, 0.7);
+    }
+
+    #yes:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 30px rgba(255, 64, 129, 1);
+    }
+
+    #no {
+      background: #2e2e3e;
+      color: #aaa;
+      position: absolute;
+      left: 0;
+    }
+
+    .hint {
+      font-size: 12px;
+      opacity: 0.6;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="emoji">🕯️💀🖤</div>
+    <h2>Vedika, will you go on a mysterious date with me<br>to an abandoned place? 👻</h2>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Yes</button>
+      <button id="no" onmouseover="moveNo()">No</button>
+    </div>
+
+    <div class="hint">The night is spooky… but safe with me 😉</div>
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          background: radial-gradient(circle, #ff5f9e, #1a001f);
+          font-family:Poppins, Arial;
+          text-align:center;
+          color:white;
+        ">
+          <h1 style="text-shadow:0 0 20px pink;">
+            💘 She said YES! 💘<br>
+            Our spooky date begins… 🕯️👻
+          </h1>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
